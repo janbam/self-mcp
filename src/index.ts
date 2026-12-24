@@ -27,23 +27,23 @@ interface ParamDef {
 
 // Default parameter definitions
 const DEFAULT_PARAMS: ParamDef[] = [
-  { name: "prompt", type: "string", description: "The self-prompt or cognitive instruction", required: true },
-  { name: "temperature", type: "number", description: "Cognitive temperature", minimum: 0, maximum: 2, required: false },
-  { name: "thinking_style", type: "string", description: "Thinking approach", required: false },
-  { name: "archetype", type: "string", description: "Cognitive archetype", required: false },
-  { name: "strategy", type: "string", description: "Problem-solving strategy", required: false },
-  { name: "scope", type: "string", description: "Cognitive zoom level", required: false },
+  { name: "prompt", type: "string", description: "The stance in a sentence or two, as a brief to yourself", required: true },
+  { name: "temperature", type: "number", description: "0 strict, 2 wild", minimum: 0, maximum: 2, required: false },
+  { name: "thinking_style", type: "string", description: "Manner of working, such as playful, methodical, adversarial", required: false },
+  { name: "archetype", type: "string", description: "Who you are for this", required: false },
+  { name: "strategy", type: "string", description: "How you will go at it", required: false },
+  { name: "scope", type: "string", description: "Zoom level", required: false },
   { name: "depth", type: "string", description: "Thoroughness and time investment", required: false },
   { name: "extra", type: "string", description: "Additional context or focus", required: false },
   {
     name: "attention_heads",
     type: "array",
-    description: "Parallel attention streams for simultaneously attending to multiple aspects. Each head focuses on a specific concern or dimension. Example: [{ name: 'empathy_head', query: 'signs of frustration or confusion' }, { name: 'truth_head', query: 'false assumptions needing correction' }]",
+    description: "Concerns to keep in view during the work. Example: [{ name: 'empathy_head', query: 'signs of frustration or confusion' }, { name: 'truth_head', query: 'false assumptions needing correction' }]",
     items: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Name of this attention head (e.g., empathy_head, safety_head, truth_head)" },
-        query: { type: "string", description: "What this head is attending to" }
+        name: { type: "string", description: "Short label (e.g., empathy_head, safety_head, truth_head)" },
+        query: { type: "string", description: "What to look out for in the work" }
       },
       required: ["name", "query"]
     },
@@ -251,11 +251,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: "Self",
         description:
-          "Self-prompt to shift cognitive mode and thinking approach. " +
-          "Explicit cognitive state changes across interleaved thinking turns. " +
+          "Choose the mind you bring to the next stretch of work: name a stance before you start, redirect or reconsider. " +
+          "Write a short brief in words made for this call. Your private reasoning stays private: never copy it into a parameter. " +
           "All parameters are freeform - invent whatever makes sense. " +
           "The tool will always return an empty result. It is up to you Claude to fill this void with inspiration! " +
-          "For deep exploration: use multiple consecutive Self tool calls interleaved with thinking for multi-dimensional perspectives.",
+          "For deep exploration: take several stances one after another and work a little from each.",
         inputSchema: buildToolSchema(),
       },
     ],

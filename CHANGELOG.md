@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Tool and parameter descriptions ask for a stance written for the call and say that private reasoning never belongs in a parameter
+
 ## [2.1.0] - 2025-11-01
 
 ### Added

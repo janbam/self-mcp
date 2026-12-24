@@ -218,17 +218,19 @@ The server accepts CLI arguments to customize which parameters are required or o
 ## Parameters
 
 **Default parameters:**
-- `prompt` - The self-prompt or cognitive instruction (required)
-- `temperature` - Cognitive temperature, numeric 0-2 (optional)
-- `thinking_style` - Thinking approach (optional)
-- `archetype` - Cognitive archetype or perspective (optional)
+- `prompt` - The stance in a sentence or two, as a brief to yourself (required)
+- `temperature` - 0 strict, 2 wild (optional)
+- `thinking_style` - Manner of working, such as playful or methodical (optional)
+- `archetype` - Who you are for this (optional)
 - `strategy` - Problem-solving strategy (optional)
-- `scope` - Cognitive zoom level (optional)
+- `scope` - Zoom level (optional)
 - `depth` - Thoroughness and time investment (optional)
 - `extra` - Additional context or focus (optional)
-- `attention_heads` - Parallel attention streams, array of `{name, query}` objects (optional)
+- `attention_heads` - Concerns to keep in view during the work, array of `{name, query}` objects (optional)
   - Each head focuses on a specific concern or dimension
   - Example: `[{"name": "empathy_head", "query": "signs of user frustration"}]`
+
+Parameters hold a stance written for the call, never a copy of private reasoning.
 
 All string parameters are **completely freeform** - Claude invents values that make sense in the moment.
 
