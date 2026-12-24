@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- **Breaking:** `prompt` is now `stance`, `thinking_style` is `style`, and `attention_heads: [{name, query}]` is `concerns: [{name, watch_for}]`
 - Tool and parameter descriptions ask for a stance written for the call and say that private reasoning never belongs in a parameter
 
 ## [2.1.0] - 2025-11-01

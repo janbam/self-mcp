@@ -55,8 +55,8 @@ Test by using it! The best validation is whether calling Self actually triggers 
 ## Parameters
 
 **Default configuration:**
-- `prompt` (string) - Required
-- All others optional: `temperature`, `thinking_style`, `archetype`, `strategy`, `scope`, `depth`, `extra`
+- `stance` (string) - Required
+- All others optional: `temperature`, `style`, `archetype`, `strategy`, `scope`, `depth`, `extra`
 
 All string parameters are completely freeform - Claude invents appropriate values.
 

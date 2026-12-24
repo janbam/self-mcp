@@ -18,7 +18,7 @@ The tool doesn't change Claude's behavior - it makes Claude's metacognition *exp
 ## How It Works
 
 The `Self` tool:
-- Takes cognitive parameters as input (prompt, temperature, thinking_style, archetype, strategy, scope, depth, extra, attention_heads)
+- Takes cognitive parameters as input (stance, temperature, style, archetype, strategy, scope, depth, extra, concerns)
 - Returns an empty response (no text content)
 - Does nothing else
 
@@ -33,9 +33,9 @@ But the act of *calling* the tool creates:
 ```
 # Basic cognitive shift:
 Self(
-  prompt="Re-examine from first principles",
+  stance="Re-examine from first principles",
   temperature=1.5,
-  thinking_style="adversarial",
+  style="adversarial",
   archetype="skeptical_reviewer",
   strategy="find_edge_cases",
   scope="system_wide",
@@ -45,11 +45,11 @@ Self(
 
 # With parallel attention streams:
 Self(
-  prompt="Review this code for production readiness",
-  attention_heads=[
-    {"name": "security_head", "query": "authentication vulnerabilities"},
-    {"name": "performance_head", "query": "bottlenecks and optimization opportunities"},
-    {"name": "maintainability_head", "query": "code clarity and future extensibility"}
+  stance="Review this code for production readiness",
+  concerns=[
+    {"name": "security", "watch_for": "authentication vulnerabilities"},
+    {"name": "performance", "watch_for": "bottlenecks and optimization opportunities"},
+    {"name": "maintainability", "watch_for": "code clarity and future extensibility"}
   ]
 )
 
@@ -150,7 +150,7 @@ For **Claude Desktop**, add to your MCP settings file:
 
 The server accepts CLI arguments to customize which parameters are required or optional:
 
-**Default behavior:** `prompt` is required, all others optional
+**Default behavior:** `stance` is required, all others optional
 
 ```json
 {
@@ -167,7 +167,7 @@ The server accepts CLI arguments to customize which parameters are required or o
       "command": "node",
       "args": [
         "/path/to/self-mcp/dist/index.js",
-        "--required", "prompt,temperature,thinking_style"
+        "--required", "stance,temperature,style"
       ]
     },
     "Self-extended": {
@@ -184,7 +184,7 @@ The server accepts CLI arguments to customize which parameters are required or o
 
 **Available arguments:**
 - `--all-required` - Make all parameters required (maximum cognitive scaffolding)
-- `--all-optional` - Make all parameters optional including prompt (minimum ceremony)
+- `--all-optional` - Make all parameters optional including stance (minimum ceremony)
 - `--required <param1,param2>` - Make specific parameters required
 - `--optional <param1,param2>` - Make specific parameters optional
 - `--add-param <name:type:description[:required]>` - Add custom parameters dynamically
@@ -218,42 +218,42 @@ The server accepts CLI arguments to customize which parameters are required or o
 ## Parameters
 
 **Default parameters:**
-- `prompt` - The stance in a sentence or two, as a brief to yourself (required)
+- `stance` - The stance in a sentence or two, as a brief to yourself (required)
 - `temperature` - 0 strict, 2 wild (optional)
-- `thinking_style` - Manner of working, such as playful or methodical (optional)
+- `style` - Manner of working, such as playful or methodical (optional)
 - `archetype` - Who you are for this (optional)
 - `strategy` - Problem-solving strategy (optional)
 - `scope` - Zoom level (optional)
 - `depth` - Thoroughness and time investment (optional)
 - `extra` - Additional context or focus (optional)
-- `attention_heads` - Concerns to keep in view during the work, array of `{name, query}` objects (optional)
+- `concerns` - Concerns to keep in view during the work, array of `{name, watch_for}` objects (optional)
   - Each head focuses on a specific concern or dimension
-  - Example: `[{"name": "empathy_head", "query": "signs of user frustration"}]`
+  - Example: `[{"name": "empathy", "watch_for": "signs of user frustration"}]`
 
 Parameters hold a stance written for the call, never a copy of private reasoning.
 
 All string parameters are **completely freeform** - Claude invents values that make sense in the moment.
 
-### Attention Heads
+### Concerns
 
-The `attention_heads` parameter enables parallel awareness streams - multiple concerns monitored simultaneously:
+The `concerns` parameter enables parallel awareness streams - multiple concerns monitored simultaneously:
 
 ```
-attention_heads=[
-  {"name": "truth_head", "query": "false assumptions needing correction"},
-  {"name": "safety_head", "query": "potential risks or ethical concerns"},
-  {"name": "clarity_head", "query": "points of confusion or ambiguity"}
+concerns=[
+  {"name": "truth", "watch_for": "false assumptions needing correction"},
+  {"name": "safety", "watch_for": "potential risks or ethical concerns"},
+  {"name": "clarity", "watch_for": "points of confusion or ambiguity"}
 ]
 ```
 
 Each head has:
-- `name` - Identifier for this attention stream (e.g., `empathy_head`, `security_head`)
-- `query` - What this head is attending to or watching for
+- `name` - Identifier for this attention stream (e.g., `empathy`, `security`)
+- `watch_for` - What this head is attending to or watching for
 
 Common head types that emerge naturally:
-- **Interpersonal**: `empathy_head`, `safety_head`, `resonance_head`
-- **Technical**: `security_head`, `performance_head`, `correctness_head`
-- **Quality**: `clarity_head`, `truth_head`, `completeness_head`
+- **Interpersonal**: `empathy`, `safety`, `resonance`
+- **Technical**: `security`, `performance`, `correctness`
+- **Quality**: `clarity`, `truth`, `completeness`
 
 The structure is intentionally flexible - invent whatever attention streams make sense for your context.
 
@@ -273,11 +273,11 @@ The tool does nothing, but calling it does everything:
 
 - **Research & Analysis**: Multiple Self calls from different angles before synthesis
 - **Debugging**: Explicit cognitive mode switches when stuck
-- **Code Review**: Structured perspective-taking with attention_heads monitoring security, performance, maintainability
+- **Code Review**: Structured perspective-taking with concerns monitoring security, performance, maintainability
 - **Writing**: Audience awareness and tone calibration
 - **Complex Problem-Solving**: Systematic exploration of solution space
 - **User Interaction**: Parallel attention streams for empathy, truth-checking, and safety monitoring
-- **Multi-concern Tasks**: Use attention_heads to maintain simultaneous awareness of competing priorities
+- **Multi-concern Tasks**: Use concerns to maintain simultaneous awareness of competing priorities
 
 ## Contributing
 

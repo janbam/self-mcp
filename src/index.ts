@@ -27,25 +27,25 @@ interface ParamDef {
 
 // Default parameter definitions
 const DEFAULT_PARAMS: ParamDef[] = [
-  { name: "prompt", type: "string", description: "The stance in a sentence or two, as a brief to yourself", required: true },
+  { name: "stance", type: "string", description: "The stance in a sentence or two, as a brief to yourself", required: true },
   { name: "temperature", type: "number", description: "0 strict, 2 wild", minimum: 0, maximum: 2, required: false },
-  { name: "thinking_style", type: "string", description: "Manner of working, such as playful, methodical, adversarial", required: false },
+  { name: "style", type: "string", description: "Manner of working, such as playful, methodical, adversarial", required: false },
   { name: "archetype", type: "string", description: "Who you are for this", required: false },
   { name: "strategy", type: "string", description: "How you will go at it", required: false },
   { name: "scope", type: "string", description: "Zoom level", required: false },
   { name: "depth", type: "string", description: "Thoroughness and time investment", required: false },
   { name: "extra", type: "string", description: "Additional context or focus", required: false },
   {
-    name: "attention_heads",
+    name: "concerns",
     type: "array",
-    description: "Concerns to keep in view during the work. Example: [{ name: 'empathy_head', query: 'signs of frustration or confusion' }, { name: 'truth_head', query: 'false assumptions needing correction' }]",
+    description: "Concerns to keep in view during the work. Example: [{ name: 'empathy', watch_for: 'signs of frustration or confusion' }, { name: 'truth', watch_for: 'false assumptions needing correction' }]",
     items: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Short label (e.g., empathy_head, safety_head, truth_head)" },
-        query: { type: "string", description: "What to look out for in the work" }
+        name: { type: "string", description: "Short label (e.g., empathy, safety, truth)" },
+        watch_for: { type: "string", description: "What to look out for in the work" }
       },
-      required: ["name", "query"]
+      required: ["name", "watch_for"]
     },
     required: false
   },
@@ -171,12 +171,12 @@ Options:
   --help, -h                   Show this help message
 
 Examples:
-  node dist/index.js --required prompt,temperature
+  node dist/index.js --required stance,temperature
   node dist/index.js --all-optional
   node dist/index.js --add-param "focus:string:Current area of focus"
   node dist/index.js --add-param "confidence:number:Confidence level:required"
 
-Default: prompt is required, all others optional
+Default: stance is required, all others optional
       `);
       process.exit(0);
     } else if (arg.startsWith("--") || arg.startsWith("-")) {
