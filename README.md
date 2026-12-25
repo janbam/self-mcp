@@ -8,12 +8,12 @@ A minimalist MCP server that enables Claude to explicitly self-direct across mul
 
 The `Self` tool does nothing but acknowledge - yet that's precisely what makes it powerful. By formalizing self-prompting through a tool interface, Claude gains:
 
-- **Explicit cognitive pivot points** visible in the transcript
+- **Explicit pivot points**: each chosen stance is visible in the transcript
 - **Natural breakpoints** for interleaved thinking
 - **Metacognitive scaffolding** through structured parameters
 - **Shareable cognitive strategies** across sessions
 
-The tool doesn't change Claude's behavior - it makes Claude's metacognition *explicit* and *deliberate*.
+The tool makes the choice of stance *explicit* and *deliberate*. It holds a short brief written for the call, never a copy of private reasoning.
 
 ## How It Works
 
@@ -23,10 +23,10 @@ The `Self` tool:
 - Does nothing else
 
 But the act of *calling* the tool creates:
-1. **Explicit cognitive state changes** visible in the transcript
+1. **Explicit changes of stance** visible in the transcript
 2. **Natural breakpoints** in thinking/tool-call flow
 3. **Metacognitive scaffolding** through the tool interface itself
-4. **Parallel attention streams** for simultaneously monitoring multiple dimensions
+4. **Named concerns** to keep in view during the work
 
 ## Example Usage
 
@@ -43,7 +43,7 @@ Self(
   extra="Focus on concurrency issues"
 )
 
-# With parallel attention streams:
+# With concerns to keep in view:
 Self(
   stance="Review this code for production readiness",
   concerns=[
@@ -54,7 +54,7 @@ Self(
 )
 
 # Tool returns empty response
-# Claude naturally continues thinking in that mode with those attention streams active
+# Claude carries on in that stance with those concerns in view
 ```
 
 All parameters are **completely freeform** (except temperature which is numeric 0-2) - Claude invents whatever cognitive parameters make sense in the moment.
@@ -227,7 +227,6 @@ The server accepts CLI arguments to customize which parameters are required or o
 - `depth` - Thoroughness and time investment (optional)
 - `extra` - Additional context or focus (optional)
 - `concerns` - Concerns to keep in view during the work, array of `{name, watch_for}` objects (optional)
-  - Each head focuses on a specific concern or dimension
   - Example: `[{"name": "empathy", "watch_for": "signs of user frustration"}]`
 
 Parameters hold a stance written for the call, never a copy of private reasoning.
@@ -236,7 +235,7 @@ All string parameters are **completely freeform** - Claude invents values that m
 
 ### Concerns
 
-The `concerns` parameter enables parallel awareness streams - multiple concerns monitored simultaneously:
+The `concerns` parameter names several things to keep in view at once:
 
 ```
 concerns=[
@@ -246,16 +245,16 @@ concerns=[
 ]
 ```
 
-Each head has:
-- `name` - Identifier for this attention stream (e.g., `empathy`, `security`)
-- `watch_for` - What this head is attending to or watching for
+Each concern has:
+- `name` - Short label (e.g., `empathy`, `security`)
+- `watch_for` - What to look out for in the work
 
-Common head types that emerge naturally:
+Common concerns that emerge naturally:
 - **Interpersonal**: `empathy`, `safety`, `resonance`
 - **Technical**: `security`, `performance`, `correctness`
 - **Quality**: `clarity`, `truth`, `completeness`
 
-The structure is intentionally flexible - invent whatever attention streams make sense for your context.
+The structure is intentionally flexible - invent whatever concerns make sense for your context.
 
 ## Philosophy
 
@@ -264,7 +263,7 @@ This isn't feature development - it's cognitive scaffolding. The tool creates sp
 **The interface IS the intervention.**
 
 The tool does nothing, but calling it does everything:
-- Externalizes implicit cognition
+- Turns a vague intention into a chosen stance
 - Creates commitment to approach
 - Makes cognitive strategies visible and shareable
 - Enables structured multi-perspective exploration
@@ -276,7 +275,7 @@ The tool does nothing, but calling it does everything:
 - **Code Review**: Structured perspective-taking with concerns monitoring security, performance, maintainability
 - **Writing**: Audience awareness and tone calibration
 - **Complex Problem-Solving**: Systematic exploration of solution space
-- **User Interaction**: Parallel attention streams for empathy, truth-checking, and safety monitoring
+- **User Interaction**: Concerns for empathy, truth-checking, and safety monitoring
 - **Multi-concern Tasks**: Use concerns to maintain simultaneous awareness of competing priorities
 
 ## Contributing

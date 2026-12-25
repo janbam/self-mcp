@@ -9,7 +9,7 @@
 The `Self` tool does nothing functionally - it only acknowledges. But calling it creates:
 - **Explicit cognitive pivot points** in the transcript
 - **Interleaved thinking scaffolding** through tool call/response cycles
-- **Visible metacognition** that would otherwise remain implicit
+- **A deliberately chosen stance**, written as a short brief and never a copy of private reasoning
 - **Shareable cognitive strategies** across Claude sessions
 
 ## Architecture

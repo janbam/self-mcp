@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [3.0.0] - 2026-12-25
 
 ### Changed
 - **Breaking:** `prompt` is now `stance`, `thinking_style` is `style`, and `attention_heads: [{name, query}]` is `concerns: [{name, watch_for}]`
