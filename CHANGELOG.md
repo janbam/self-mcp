@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0] - 2026-12-27
+
+### Changed
+- **Breaking:** `archetype`, `stance` and `attention` are required by default. With `stance` alone required, models wrote a note to self there and left the other fields empty
+- **Breaking:** `concerns` is now `attention`, still an array of `{name, watch_for}`
+- The tool description asks for a whole character with three to five points of attention
+
 ## [3.0.0] - 2026-12-25
 
 ### Changed

@@ -9,7 +9,7 @@
 The `Self` tool does nothing functionally - it only acknowledges. But calling it creates:
 - **Explicit cognitive pivot points** in the transcript
 - **Interleaved thinking scaffolding** through tool call/response cycles
-- **A deliberately chosen stance**, written as a short brief and never a copy of private reasoning
+- **A deliberately chosen character**, written for the call and never a copy of private reasoning
 - **Shareable cognitive strategies** across Claude sessions
 
 ## Architecture
@@ -55,8 +55,8 @@ Test by using it! The best validation is whether calling Self actually triggers 
 ## Parameters
 
 **Default configuration:**
-- `stance` (string) - Required
-- All others optional: `temperature`, `style`, `archetype`, `strategy`, `scope`, `depth`, `extra`
+- `archetype`, `stance` (strings) and `attention` (array of `{name, watch_for}`) - Required
+- All others optional: `style`, `strategy`, `scope`, `depth`, `temperature`, `extra`
 
 All string parameters are completely freeform - Claude invents appropriate values.
 
@@ -73,7 +73,7 @@ The server accepts command-line arguments to customize parameter requirements an
 **CLI Arguments:**
 - `--all-required` - Require all parameters (maximum scaffolding)
 - `--all-optional` - Make everything optional (minimum ceremony)
-- `--required prompt,temperature` - Specify which params are required
+- `--required style,temperature` - Specify which params are required
 - `--optional extra,depth` - Specify which params are optional
 - `--add-param "name:type:description[:required]"` - Add custom parameters
   - Required field: `required` or `optional`
@@ -82,8 +82,8 @@ The server accepts command-line arguments to customize parameter requirements an
 **Examples:**
 
 ```bash
-# Minimal version: only prompt required
-node dist/index.js --required prompt
+# Minimal version: only stance required
+node dist/index.js --optional archetype,attention
 
 # Full scaffolding: all params required
 node dist/index.js --all-required
