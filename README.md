@@ -210,7 +210,7 @@ The server accepts CLI arguments to customize which parameters are required or o
 **Default parameters:**
 - `archetype` - Who you are for this: a specific character with a point of view (required)
 - `stance` - The attitude this character takes to the work, in a sentence or two (required)
-- `attention` - Three to five things this character attends to at once, array of `{name, watch_for}` objects (required)
+- `attention` - Three to five things this character attends to at once, array of `{name, watch_for}` objects (required; the number is guidance, not checked)
 - `style` - Manner of working, such as playful, methodical, adversarial (optional)
 - `strategy` - How you will go at it (optional)
 - `scope` - Zoom level (optional)
