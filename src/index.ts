@@ -25,30 +25,31 @@ interface ParamDef {
   required: boolean;
 }
 
-// Default parameter definitions
+// Default parameter definitions.
+// The three that make a character are required and come first: with a stance alone, models wrote a note to self and left the rest empty.
 const DEFAULT_PARAMS: ParamDef[] = [
-  { name: "stance", type: "string", description: "The stance in a sentence or two, as a brief to yourself", required: true },
-  { name: "temperature", type: "number", description: "0 strict, 2 wild", minimum: 0, maximum: 2, required: false },
-  { name: "style", type: "string", description: "Manner of working, such as playful, methodical, adversarial", required: false },
-  { name: "archetype", type: "string", description: "Who you are for this", required: false },
-  { name: "strategy", type: "string", description: "How you will go at it", required: false },
-  { name: "scope", type: "string", description: "Zoom level", required: false },
-  { name: "depth", type: "string", description: "Thoroughness and time investment", required: false },
-  { name: "extra", type: "string", description: "Additional context or focus", required: false },
+  { name: "archetype", type: "string", description: "Who you are for this: a specific character with a point of view, such as 'lighthouse keeper who has seen every kind of wreck'", required: true },
+  { name: "stance", type: "string", description: "The attitude this character takes to the work, in a sentence or two; what to watch for goes in attention", required: true },
   {
-    name: "concerns",
+    name: "attention",
     type: "array",
-    description: "Concerns to keep in view during the work. Example: [{ name: 'empathy', watch_for: 'signs of frustration or confusion' }, { name: 'truth', watch_for: 'false assumptions needing correction' }]",
+    description: "Three to five things this character attends to at once, each with its own pull",
     items: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Short label (e.g., empathy, safety, truth)" },
-        watch_for: { type: "string", description: "What to look out for in the work" }
+        name: { type: "string", description: "Short label, such as truth, empathy, simplicity" },
+        watch_for: { type: "string", description: "The concrete signs to look out for in this work" }
       },
       required: ["name", "watch_for"]
     },
-    required: false
+    required: true
   },
+  { name: "style", type: "string", description: "Manner of working, such as playful, methodical, adversarial", required: false },
+  { name: "strategy", type: "string", description: "How you will go at it", required: false },
+  { name: "scope", type: "string", description: "Zoom level", required: false },
+  { name: "depth", type: "string", description: "How thorough, how long", required: false },
+  { name: "temperature", type: "number", description: "0 strict, 2 wild", minimum: 0, maximum: 2, required: false },
+  { name: "extra", type: "string", description: "Anything else that shapes the stance", required: false },
 ];
 
 // Parse CLI arguments
@@ -176,7 +177,7 @@ Examples:
   node dist/index.js --add-param "focus:string:Current area of focus"
   node dist/index.js --add-param "confidence:number:Confidence level:required"
 
-Default: stance is required, all others optional
+Default: archetype, stance and attention are required, all others optional
       `);
       process.exit(0);
     } else if (arg.startsWith("--") || arg.startsWith("-")) {
@@ -196,7 +197,7 @@ const paramDefs = parseArgs();
 const server = new Server(
   {
     name: "self-mcp",
-    version: "3.0.0",
+    version: "4.0.0",
   },
   {
     capabilities: {
@@ -251,11 +252,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: "Self",
         description:
-          "Choose the mind you bring to the next stretch of work: name a stance before you start, redirect or reconsider. " +
-          "Write a short brief in words made for this call. Your private reasoning stays private: never copy it into a parameter. " +
-          "All parameters are freeform - invent whatever makes sense. " +
-          "The tool will always return an empty result. It is up to you Claude to fill this void with inspiration! " +
-          "For deep exploration: take several stances one after another and work a little from each.",
+          "Choose who you are for the next stretch of work, before you start, redirect or reconsider. " +
+          "The call does nothing and answers nothing; what changes is how you work after it. " +
+          "Compose a whole character rather than a task note: a vivid archetype, the stance it takes, and three to five " +
+          "points of attention it holds at once, ideally ones that pull against each other. Add style, strategy, scope, " +
+          "depth and temperature where they sharpen it. Every field is freeform, so invent what fits. For a hard question, " +
+          "take several contrasting stances in turn and work a little from each. Everything here is written for this call " +
+          "and visible to people; private reasoning doesn't belong in it.",
         inputSchema: buildToolSchema(),
       },
     ],

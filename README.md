@@ -13,12 +13,12 @@ The `Self` tool does nothing but acknowledge - yet that's precisely what makes i
 - **Metacognitive scaffolding** through structured parameters
 - **Shareable cognitive strategies** across sessions
 
-The tool makes the choice of stance *explicit* and *deliberate*. It holds a short brief written for the call, never a copy of private reasoning.
+The tool makes the choice of stance *explicit* and *deliberate*. It is written for the call and visible to people, never a copy of private reasoning.
 
 ## How It Works
 
 The `Self` tool:
-- Takes cognitive parameters as input (stance, temperature, style, archetype, strategy, scope, depth, extra, concerns)
+- Takes cognitive parameters as input (archetype, stance, attention, style, strategy, scope, depth, temperature, extra)
 - Returns an empty response (no text content)
 - Does nothing else
 
@@ -26,35 +26,25 @@ But the act of *calling* the tool creates:
 1. **Explicit changes of stance** visible in the transcript
 2. **Natural breakpoints** in thinking/tool-call flow
 3. **Metacognitive scaffolding** through the tool interface itself
-4. **Named concerns** to keep in view during the work
+4. **Named points of attention** to hold during the work
 
 ## Example Usage
 
 ```
-# Basic cognitive shift:
 Self(
-  stance="Re-examine from first principles",
-  temperature=1.5,
-  style="adversarial",
-  archetype="skeptical_reviewer",
-  strategy="find_edge_cases",
-  scope="system_wide",
-  depth="deep_dive",
-  extra="Focus on concurrency issues"
-)
-
-# With concerns to keep in view:
-Self(
-  stance="Review this code for production readiness",
-  concerns=[
-    {"name": "security", "watch_for": "authentication vulnerabilities"},
-    {"name": "performance", "watch_for": "bottlenecks and optimization opportunities"},
-    {"name": "maintainability", "watch_for": "code clarity and future extensibility"}
-  ]
+  archetype="night-shift nurse who trusts the chart over the story",
+  stance="Calm and unhurried; nothing is ruled out until it is measured",
+  attention=[
+    {"name": "evidence", "watch_for": "claims about concurrency nobody has reproduced"},
+    {"name": "urgency", "watch_for": "users who are losing data right now"},
+    {"name": "simplicity", "watch_for": "a fix that needs more explaining than the bug"}
+  ],
+  temperature=0.4,
+  strategy="reproduce first, then narrow"
 )
 
 # Tool returns empty response
-# Claude carries on in that stance with those concerns in view
+# Claude carries on in that stance with that attention
 ```
 
 All parameters are **completely freeform** (except temperature which is numeric 0-2) - Claude invents whatever cognitive parameters make sense in the moment.
@@ -150,7 +140,7 @@ For **Claude Desktop**, add to your MCP settings file:
 
 The server accepts CLI arguments to customize which parameters are required or optional:
 
-**Default behavior:** `stance` is required, all others optional
+**Default behavior:** `archetype`, `stance` and `attention` are required, all others optional
 
 ```json
 {
@@ -167,7 +157,7 @@ The server accepts CLI arguments to customize which parameters are required or o
       "command": "node",
       "args": [
         "/path/to/self-mcp/dist/index.js",
-        "--required", "stance,temperature,style"
+        "--required", "temperature,style"
       ]
     },
     "Self-extended": {
@@ -184,7 +174,7 @@ The server accepts CLI arguments to customize which parameters are required or o
 
 **Available arguments:**
 - `--all-required` - Make all parameters required (maximum cognitive scaffolding)
-- `--all-optional` - Make all parameters optional including stance (minimum ceremony)
+- `--all-optional` - Make all parameters optional, even the three default ones (minimum ceremony)
 - `--required <param1,param2>` - Make specific parameters required
 - `--optional <param1,param2>` - Make specific parameters optional
 - `--add-param <name:type:description[:required]>` - Add custom parameters dynamically
@@ -218,43 +208,37 @@ The server accepts CLI arguments to customize which parameters are required or o
 ## Parameters
 
 **Default parameters:**
-- `stance` - The stance in a sentence or two, as a brief to yourself (required)
-- `temperature` - 0 strict, 2 wild (optional)
-- `style` - Manner of working, such as playful or methodical (optional)
-- `archetype` - Who you are for this (optional)
-- `strategy` - Problem-solving strategy (optional)
+- `archetype` - Who you are for this: a specific character with a point of view (required)
+- `stance` - The attitude this character takes to the work, in a sentence or two (required)
+- `attention` - Three to five things this character attends to at once, array of `{name, watch_for}` objects (required)
+- `style` - Manner of working, such as playful, methodical, adversarial (optional)
+- `strategy` - How you will go at it (optional)
 - `scope` - Zoom level (optional)
-- `depth` - Thoroughness and time investment (optional)
-- `extra` - Additional context or focus (optional)
-- `concerns` - Concerns to keep in view during the work, array of `{name, watch_for}` objects (optional)
-  - Example: `[{"name": "empathy", "watch_for": "signs of user frustration"}]`
+- `depth` - How thorough, how long (optional)
+- `temperature` - 0 strict, 2 wild (optional)
+- `extra` - Anything else that shapes the stance (optional)
 
 Parameters hold a stance written for the call, never a copy of private reasoning.
 
 All string parameters are **completely freeform** - Claude invents values that make sense in the moment.
 
-### Concerns
+### Attention
 
-The `concerns` parameter names several things to keep in view at once:
+The `attention` parameter names several things to hold at once, ideally ones that pull against each other:
 
 ```
-concerns=[
+attention=[
   {"name": "truth", "watch_for": "false assumptions needing correction"},
-  {"name": "safety", "watch_for": "potential risks or ethical concerns"},
-  {"name": "clarity", "watch_for": "points of confusion or ambiguity"}
+  {"name": "empathy", "watch_for": "signs of frustration or confusion"},
+  {"name": "simplicity", "watch_for": "parts nobody would miss"}
 ]
 ```
 
-Each concern has:
+Each point has:
 - `name` - Short label (e.g., `empathy`, `security`)
-- `watch_for` - What to look out for in the work
+- `watch_for` - The concrete signs to look out for in this work
 
-Common concerns that emerge naturally:
-- **Interpersonal**: `empathy`, `safety`, `resonance`
-- **Technical**: `security`, `performance`, `correctness`
-- **Quality**: `clarity`, `truth`, `completeness`
-
-The structure is intentionally flexible - invent whatever concerns make sense for your context.
+The structure is intentionally flexible - invent whatever fits your context.
 
 ## Philosophy
 
@@ -272,11 +256,11 @@ The tool does nothing, but calling it does everything:
 
 - **Research & Analysis**: Multiple Self calls from different angles before synthesis
 - **Debugging**: Explicit cognitive mode switches when stuck
-- **Code Review**: Structured perspective-taking with concerns monitoring security, performance, maintainability
+- **Code Review**: Structured perspective-taking with attention on security, performance, maintainability
 - **Writing**: Audience awareness and tone calibration
 - **Complex Problem-Solving**: Systematic exploration of solution space
-- **User Interaction**: Concerns for empathy, truth-checking, and safety monitoring
-- **Multi-concern Tasks**: Use concerns to maintain simultaneous awareness of competing priorities
+- **User Interaction**: Attention to empathy, truth-checking, and safety monitoring
+- **Competing Priorities**: Use attention to hold several of them at once
 
 ## Contributing
 
